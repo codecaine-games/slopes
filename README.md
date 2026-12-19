@@ -4,7 +4,7 @@ SLOPES is a 3D freeski game that runs in the browser. Race down a mountain, hit 
 
 **Play it:** https://www.slopes-game.com
 
-<!-- TRAILER -->
+https://github.com/user-attachments/assets/4a188112-532e-4648-b3dd-4757d3ce6b3b
 
 ## Courses
 
