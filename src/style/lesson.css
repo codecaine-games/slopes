@@ -1,0 +1,163 @@
+/* Keep the speed readout, but remove the race target and score effects from training. */
+.game[data-tutorial='true'] section.hud > :not(.hud-speed),
+.game[data-tutorial='true'][data-lesson='done'] .hud-speed,
+.game[data-tutorial='true'] .hud-target {
+  display: none;
+}
+.game[data-tutorial='true'] .hud-speed {
+  top: auto;
+  bottom: max(3em, env(safe-area-inset-bottom));
+  right: max(3em, env(safe-area-inset-right));
+}
+
+.game[data-tutorial='true'][data-phase='ski'] section.lesson {
+  --lesson-accent: var(--game-ice);
+  --lesson-inset: max(3em, env(safe-area-inset-left), env(safe-area-inset-right));
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: max(2.5em, env(safe-area-inset-top)) var(--lesson-inset) max(2.5em, env(safe-area-inset-bottom));
+  pointer-events: none;
+  text-transform: uppercase;
+  font: 700 clamp(var(--ds-space-1-5), min(var(--game-u), 1.4vh), var(--ds-space-3))/1 var(--game-font-label);
+}
+.lesson[data-complete='true'] .lesson-card {
+  --lesson-accent: var(--game-lime);
+}
+.lesson-card {
+  width: min(46em, 100%);
+  padding: 1.35em 2.4em 1.85em;
+}
+.lesson-card, .lesson-key, .lesson button {
+  position: relative;
+  isolation: isolate;
+}
+.lesson-card::before, .lesson-key::before, .lesson button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: skewX(var(--game-lean));
+  background: var(--game-plate);
+  box-shadow: 0.32em 0.36em var(--game-ink);
+}
+.lesson-card::before {
+  border-left: calc(2 * var(--game-edge)) solid var(--lesson-accent);
+}
+.lesson-cue {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.45em 1.3em;
+}
+.lesson-step {
+  grid-column: 1;
+  color: var(--lesson-accent);
+  font-size: max(var(--ds-space-3), 1.68em);
+  letter-spacing: 0.1em;
+}
+.lesson-step span {
+  margin-left: 0.35em;
+  color: var(--game-paper);
+  letter-spacing: 0.04em;
+}
+.lesson h2 {
+  grid-column: 1;
+  margin: 0;
+  font: italic 900 max(var(--ds-space-5), 3.85em)/0.98 var(--game-font-display);
+  letter-spacing: -0.025em;
+  text-shadow: var(--game-extrude);
+  text-wrap: balance;
+}
+.lesson-key {
+  grid-area: 1 / 2 / 3 / 3;
+  min-width: 1.85em;
+  max-width: 6em;
+  padding: 0.3em 0.45em;
+  font: 700 max(var(--ds-font-size-reading), 3.15em)/1 var(--game-font-label);
+  text-align: center;
+  color: var(--game-ink);
+  overflow-wrap: anywhere;
+}
+.lesson-key::before {
+  background: var(--game-spark);
+  box-shadow: 0 0.13em var(--game-fuse);
+}
+.lesson p {
+  grid-column: 1 / -1;
+  margin: 0.14em 0 0;
+  font: 600 max(var(--ds-font-size-ui-lg), 2.12em)/1.14 var(--game-font-label);
+  text-transform: none;
+}
+.lesson-track {
+  position: absolute;
+  inset: auto 1.2em 0 0;
+  height: 0.66em;
+  transform: skewX(var(--game-lean));
+  background: color-mix(in srgb, var(--game-paper) 24%, var(--game-ink));
+}
+.lesson-track i {
+  display: block;
+  height: 100%;
+  background: var(--lesson-accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.lesson-actions {
+  display: flex;
+  gap: 1em;
+}
+.lesson button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48em;
+  padding: 0.48em 0.7em;
+  min-height: var(--ds-space-10);
+  border: none;
+  background: none;
+  color: inherit;
+  font: italic 800 max(var(--ds-font-size-ui-lg), 1.8em)/1 var(--game-font-display);
+  text-transform: inherit;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.lesson button::before {
+  box-shadow: 0.14em 0.15em var(--game-ink);
+}
+.lesson button kbd {
+  font: 700 max(var(--ds-space-3), 0.85em)/1 var(--game-font-label);
+  padding: 0.22em 0.4em;
+  color: var(--game-ice);
+  background: var(--game-ink);
+}
+.lesson button[data-action='maps'] {
+  margin-top: 0.5em;
+  font-size: max(var(--ds-space-4), 2.25em);
+  color: var(--game-ink);
+}
+.lesson button[data-action='maps']::before { background: var(--game-spark); }
+.lesson button[data-action='maps'] kbd { color: var(--game-spark); }
+.lesson button:is(:hover, :focus-visible) { color: var(--game-ink); }
+.lesson button:is(:hover, :focus-visible)::before { background: var(--game-ice); }
+.lesson button:focus-visible { outline: var(--ds-border-width-focus) solid var(--game-paper); }
+.lesson button:active::before { background: var(--game-fuse); }
+.lesson kbd:empty, .lesson p:empty,
+.lesson:not([data-complete='true']) [data-action='maps'],
+.lesson[data-complete='true'] [data-action='skip'] {
+  display: none;
+}
+
+@media (max-width: 600px), (max-aspect-ratio: 1/1) {
+  .game[data-tutorial='true'][data-phase='ski'] section.lesson {
+    flex-direction: column;
+  }
+  .lesson-card { align-self: center; }
+  .lesson-actions { max-width: calc(100% - 16em); }
+  .lesson .lesson-shortcut {
+    flex-direction: column;
+    gap: 0.2em;
+    padding: 0.3em 0.65em;
+  }
+}

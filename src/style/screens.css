@@ -1,0 +1,787 @@
+/* Arcade exception to the design system fade. Cut on phase changes.
+   The presentation clock drives impacts, including in stills and replays. */
+.game :is(.cover, .controls, .results) {
+  --game-unit: min(1vw, 1.6vh, var(--game-u) * 1.23);
+  --game-outline: var(--game-ink);
+  --game-stripe: color-mix(in srgb, var(--game-paper) 9%, transparent);
+  font: 700 var(--game-unit)/1 var(--game-font-label);
+  text-transform: uppercase;
+}
+.game :is(.cover, .controls, .results) :is(h1, h2, p) {
+  margin: 0;
+}
+.game :is(.cover, .controls, .results) :is(button, h1, h2, strong, .record, .personal b) {
+  font-family: var(--game-font-display);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.95;
+}
+.game :is(.controls, .results) h2,
+.game :is(.secondary, .stamp strong, .record) {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.14em var(--game-outline);
+  text-shadow: var(--game-extrude);
+}
+.game :is(.cover, .controls, .results) button {
+  color: inherit;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: var(--ds-space-12);
+  padding: 0.3em 0.4em;
+  gap: 0.45em;
+  font-size: max(var(--ds-space-4), 2.35em);
+  text-transform: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  transform-origin: left;
+  position: relative;
+  isolation: isolate;
+}
+.game :is(.cover, .controls, .results) button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: skewX(var(--game-lean));
+}
+.game :is(.cover, .results) kbd {
+  padding: 0.2em 0.55em;
+  font: 700 max(var(--ds-space-3), 0.56em)/1 var(--game-font-label);
+  color: var(--game-spark);
+  letter-spacing: 0.08em;
+  background: var(--game-ink);
+  transform: skewX(var(--game-lean));
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+}
+.game :is(.cover, .controls, .results) button.primary {
+  padding-inline: 0.7em;
+  color: var(--game-ink);
+  font-size: max(var(--ds-space-5), 2.8em);
+}
+.game button.primary::before {
+  background: var(--game-spark);
+  box-shadow: 0.13em 0.15em var(--game-ink);
+}
+.game button.primary .blink {
+  position: absolute;
+  inset: 0;
+  background: var(--game-paper);
+  transform: skewX(var(--game-lean));
+  z-index: -1;
+}
+.game button.primary:is(:hover, :focus-visible, :active) .blink {
+  display: none;
+}
+.game button.primary kbd {
+  font-size: max(var(--ds-space-3), 0.45em);
+}
+.game :is(.cover, .controls, .results) button:is(:hover, :focus-visible, :active) {
+  color: var(--game-ink);
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+}
+.game :is(.cover, .controls, .results) button:is(:hover, :focus-visible)::before {
+  background: var(--game-ice);
+  box-shadow: 0.13em 0.15em var(--game-ink);
+}
+.game :is(.cover, .controls, .results) button:active::before {
+  background: var(--game-fuse);
+}
+.game :is(.cover, .controls, .results) button:focus-visible {
+  outline: var(--ds-border-width-focus) solid var(--game-paper);
+  outline-offset: var(--ds-space-1);
+}
+.screen-punch {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+  background: radial-gradient(ellipse, transparent 20%, var(--game-ink));
+}
+.game:is([data-phase='title'], [data-phase='finish']) .screen-punch {
+  display: block;
+}
+
+/* Start gate */
+.game[data-phase='title'] .cover {
+  display: block;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--game-ink) 92%, transparent),
+    color-mix(in srgb, var(--game-ink) 62%, transparent) 38%, transparent 70%);
+}
+.cover > * {
+  position: absolute;
+  left: 5.5%;
+}
+.game .cover .logo {
+  top: 8.5%;
+  display: flex;
+  align-items: flex-start;
+  height: 1.45em;
+  font-size: 11.2em;
+  line-height: 1;
+  white-space: nowrap;
+  isolation: isolate;
+  scale: 1.14 1;
+  transform-origin: left center;
+}
+/* Kanit capitals run from 0.19em to 0.85em. Leave the first 0.15em white.
+   Inline padding keeps the overhanging italic strokes inside the painted area. */
+.logo.slopes > span {
+  position: relative;
+  padding-inline: 0.1em;
+  margin-inline: -0.1em;
+  color: transparent;
+  background: linear-gradient(
+    var(--game-paper) 34%, var(--game-spark) 34%, var(--game-fuse) 61%, var(--game-ember) 86%
+  );
+  background-clip: text;
+}
+.logo.slopes > span::before {
+  content: attr(data-letter);
+  position: absolute;
+  z-index: -1;
+  color: var(--game-ink);
+  -webkit-text-stroke: 0.13em;
+  text-shadow: var(--game-extrude);
+}
+.ski-tracks {
+  position: absolute;
+  top: 0.96em;
+  left: -0.04em;
+  width: 111%;
+  overflow: visible;
+  stroke: var(--game-ink);
+  stroke-linejoin: round;
+}
+.ski-tracks .tracks-shadow {
+  stroke-width: 8;
+}
+.ski-tracks .tracks-cut {
+  stroke: var(--game-ice);
+  stroke-width: 3;
+}
+.ski-tracks :is(.spray, circle, .snowball) {
+  fill: var(--game-paper);
+  stroke-width: 2.5;
+  paint-order: stroke fill;
+}
+.ski-tracks .snowball {
+  stroke-width: 4;
+}
+.cover .facts,
+.personal {
+  white-space: nowrap;
+  letter-spacing: 0.07em;
+}
+.cover .facts::before,
+.personal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: skewX(var(--game-lean));
+  background: var(--game-plate);
+  border-left: calc(1.7 * var(--game-edge)) solid var(--game-fuse);
+  z-index: -1;
+}
+.cover .facts {
+  isolation: isolate;
+  top: 36%;
+  padding: 0.38em 0.76em;
+  font-size: max(var(--ds-space-3), 2.05em);
+}
+.facts span {
+  color: var(--game-spark);
+}
+.menu {
+  transform-origin: left;
+  top: 47%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.game .menu button.primary {
+  font-size: 4.6em;
+  padding: 0.22em 0.56em;
+  margin-bottom: 0.26em;
+}
+.game .menu button.secondary {
+  margin-left: -0.4em;
+}
+.personal {
+  bottom: 5%;
+  isolation: isolate;
+  padding: 0.65em 1.55em;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0.25em 1.5em;
+}
+.personal::before {
+  border-color: var(--game-ice);
+}
+.personal > span {
+  grid-column: 1 / -1;
+  font-size: max(var(--ds-space-3), 2.05em);
+  letter-spacing: 0.1em;
+  color: var(--game-ice);
+}
+.personal strong {
+  font-size: 2.85em;
+}
+.personal b {
+  font-size: 2em;
+  letter-spacing: 0;
+  color: var(--game-spark);
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.personal b:has(.best-rank:empty) {
+  display: none;
+}
+
+/* Pause sheet */
+.game[data-phase='paused'] .controls {
+  display: grid;
+  background: var(--game-wash);
+  padding: max(var(--ds-space-4), 3vh) 5vw;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.sheet {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  margin: auto;
+  width: min(100%, 105 * var(--game-u));
+  gap: 2em 3em;
+}
+.sheet h2,
+.results h2 {
+  font-size: 5.6em;
+  color: var(--game-spark);
+}
+.sheet .actions,
+.results .actions {
+  display: flex;
+  align-items: center;
+  gap: 2em;
+}
+.sheet .actions {
+  justify-content: end;
+}
+.paused-score {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  background: var(--game-plate);
+  border-left: calc(2 * var(--game-edge)) solid var(--game-spark);
+  padding: 0.26em 0.8em;
+  font-size: max(var(--ds-space-4), 2.05em);
+  gap: 0.55em;
+}
+.paused-score:has(strong:empty) {
+  display: none;
+}
+.paused-score strong {
+  font-size: 1.45em;
+  color: var(--game-spark);
+  text-shadow: var(--game-extrude);
+}
+.paused-score strong:first-child {
+  margin-right: 0.75em;
+  color: var(--game-paper);
+}
+.bindings {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 2em 3em;
+}
+.bindings table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--game-plate);
+  font-size: max(var(--ds-space-4), 1.52em);
+  text-align: left;
+}
+.bindings :is(th, td) {
+  padding: 0.5em 0.66em;
+}
+.bindings th {
+  width: 44%;
+}
+.bindings thead {
+  background: var(--game-ink);
+  border-bottom: var(--game-edge) solid var(--game-ice);
+  color: var(--game-ice);
+  letter-spacing: 0.04em;
+}
+.bindings thead th:first-child {
+  font: italic 900 1.4em/1 var(--game-font-display);
+  background: var(--game-ice);
+  color: var(--game-paper);
+  border-left: calc(2 * var(--game-edge)) solid var(--game-spark);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.14em var(--game-ink);
+  text-shadow: var(--game-extrude);
+}
+.bindings tbody tr:nth-child(odd) {
+  background: var(--game-stripe);
+}
+.bindings td {
+  white-space: nowrap;
+  width: 28%;
+}
+.bindings kbd {
+  font: inherit;
+  color: var(--game-spark);
+}
+.bindings td:last-child kbd {
+  color: var(--game-ice);
+}
+
+.piste {
+  position: relative;
+  display: inline-block;
+  width: 2em;
+  height: 1em;
+}
+.stamp .piste {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.piste > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+}
+.piste i {
+  display: block;
+  width: 48%;
+  aspect-ratio: 1;
+  background: var(--game-spark);
+}
+.piste .circle i {
+  background: var(--game-lime);
+  border-radius: var(--ds-radius-pill);
+}
+.piste .square i {
+  background: var(--game-ice);
+}
+.piste .diamond i {
+  rotate: 45deg;
+  width: 36%;
+}
+.stamp .piste i {
+  width: 70%;
+  border: 0.9em solid var(--game-paper);
+  box-shadow: 0 0 0 0.65em var(--game-ink), 1.25em 1.45em 0 0.65em var(--game-plate);
+}
+.stamp .diamond i {
+  background: var(--game-ink);
+}
+.stamp .diamond:has(i + i) i {
+  width: 46%;
+  margin-inline: -2%;
+}
+.stamp .diamond:has(i:nth-child(3)) i {
+  width: 36%;
+  margin-inline: -3%;
+}
+
+
+/* The score column reserves space for the final impact. The stamp travels
+   between viewport-relative anchors without measuring the layout in JS. */
+.game[data-phase='finish'] .results {
+  --game-rank-x: 28vw;
+  --game-rank-y: -24vh;
+  display: block;
+  isolation: isolate;
+}
+/* Keep the dark wash past the viewport edge during both impact shakes. */
+.results::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 0 0 var(--ds-space-2) var(--game-wash);
+  z-index: -1;
+  background: var(--game-wash);
+}
+.results > * {
+  position: absolute;
+  left: 4.5%;
+  width: 55%;
+}
+.results header {
+  top: 4%;
+}
+.game .results header p {
+  color: var(--game-ice);
+  font-size: max(var(--ds-space-3), 2.26em);
+  letter-spacing: 0.06em;
+  margin-top: 0.42em;
+  padding: 0.16em 0.48em;
+  width: fit-content;
+  background: var(--game-plate);
+  border-left: var(--game-edge) solid var(--game-ice);
+}
+.results .bot-note {
+  color: var(--game-spark);
+}
+.breakdown {
+  top: 20%;
+  height: 42%;
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  gap: 0.65em;
+}
+.score-row,
+.score-total {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 0 1.7em;
+  isolation: isolate;
+  white-space: nowrap;
+}
+.score-row {
+  --game-accent: var(--game-fuse);
+  position: relative;
+}
+.score-row:nth-child(2) { --game-accent: var(--game-lime); }
+.score-row:nth-child(3) { --game-accent: var(--game-spark); }
+.score-row:nth-child(4) { --game-accent: var(--game-ice); }
+.score-row:nth-child(5) { --game-accent: var(--game-hot); }
+.score-row:has(s:not(:empty)) { --game-accent: var(--game-loss); }
+.score-row::before,
+.score-total::before,
+.stats::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--game-plate);
+  border-left: calc(2.4 * var(--game-edge)) solid var(--game-accent);
+  box-shadow: 0.32em 0.32em var(--game-ink);
+  z-index: -1;
+  transform: skewX(var(--game-lean));
+}
+.score-row :is(span, s),
+.score-total span {
+  font-size: 2.68em;
+  letter-spacing: 0.035em;
+}
+.score-row s {
+  text-decoration: line-through var(--game-loss) var(--game-edge);
+}
+.score-row :empty,
+.best-bank strong:empty {
+  display: none;
+}
+.score-row small {
+  font-size: max(var(--ds-space-3), 2.12em);
+  color: var(--game-accent);
+}
+.score-row s:not(:empty) + small {
+  color: var(--game-paper);
+}
+.score-row strong,
+.score-total strong,
+.best-bank strong,
+.personal strong {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.13em var(--game-ink);
+  text-shadow: var(--game-extrude);
+}
+.score-row strong {
+  margin-left: auto;
+  font-size: 3.66em;
+}
+.score-total {
+  --game-accent: var(--game-fuse);
+  top: 64%;
+  height: 12.7%;
+  color: var(--game-ink);
+}
+.score-total::before {
+  background: var(--game-spark);
+  box-shadow: 0.55em 0.65em var(--game-ink);
+}
+.score-total span {
+  font-size: 3.8em;
+}
+.score-total strong {
+  color: var(--game-paper);
+  margin-left: auto;
+  font-size: 6.4em;
+}
+.results:has(.record:not(:empty)) .result-score {
+  color: var(--game-spark);
+}
+.next-rank {
+  top: 79%;
+  font-size: max(var(--ds-space-3), 2.55em);
+  text-align: right;
+  color: var(--game-lime);
+  letter-spacing: 0.04em;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.14em var(--game-ink);
+  text-shadow: var(--game-extrude);
+}
+.stats {
+  --game-accent: var(--game-spark);
+  top: 60%;
+  left: 63%;
+  width: 32%;
+  height: 23.5%;
+  padding: 1.1em 1.7em;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: space-between;
+}
+.stats::before {
+  transform: skewX(-5deg);
+}
+.best-bank {
+  grid-column: 1 / -1;
+  font-size: 2.55em;
+  color: var(--game-spark);
+  letter-spacing: 0.05em;
+}
+.best-bank strong {
+  display: block;
+  font-size: 1.72em;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+.stats span {
+  display: flex;
+  white-space: nowrap;
+  gap: 0.36em;
+  font-size: max(var(--ds-space-3), 2.12em);
+}
+.stats b {
+  color: var(--game-ice);
+}
+.results .actions {
+  bottom: 3.4%;
+  width: 90%;
+}
+.results .rank-wash {
+  inset: 0;
+  box-shadow: 0 0 0 var(--ds-space-2) var(--game-wash);
+  width: auto;
+  background: var(--game-wash);
+  pointer-events: none;
+}
+.results .stamp {
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  transform: translate(var(--game-rank-x), var(--game-rank-y)) rotate(-8deg);
+  font-size: min(1.15vmin, 0.91vw);
+  isolation: isolate;
+  width: 30em;
+  height: 30em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+}
+.stamp > span:not(.piste) {
+  font-size: 2.65em;
+  letter-spacing: 0.08em;
+  color: var(--game-spark);
+  margin-bottom: 0.28em;
+  background: var(--game-ink);
+  padding: 0.12em 0.35em;
+}
+.stamp strong {
+  font-size: 4.9em;
+  max-width: 6em;
+}
+.results .record {
+  top: 50%;
+  left: 78%;
+  translate: -50% 0;
+  width: max-content;
+  text-align: center;
+  font-size: 3.9em;
+  color: var(--game-hot);
+  rotate: -6deg;
+  pointer-events: none;
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 580px) {
+  .game .cover .logo {
+    top: 4.8%;
+    font-size: 9.4em;
+  }
+  .cover .facts {
+    top: 28%;
+  }
+  .menu {
+    top: 40%;
+  }
+  .game .menu button {
+    min-height: calc(var(--ds-space-10) + var(--ds-space-1));
+  }
+  .personal {
+    bottom: 3%;
+  }
+  .sheet {
+    width: 100%;
+  }
+  .bindings :is(th, td) {
+    padding: 0.4em;
+  }
+  .results .actions {
+    bottom: 2%;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .game :is(.cover, .controls, .results) {
+    --game-unit: min(var(--game-u) * 1.17, 1.52vw, 0.94vh);
+  }
+  .game[data-phase='title'] .cover {
+    background: linear-gradient(110deg, var(--game-plate), transparent 80%),
+      linear-gradient(transparent 35%, var(--game-wash));
+  }
+  .game .cover .logo {
+    top: 9%;
+    font-size: 12em;
+  }
+  .cover .facts {
+    top: 23%;
+    font-size: 2.66em;
+  }
+  .menu {
+    top: auto;
+    bottom: 20%;
+  }
+  .game .menu button.primary {
+    font-size: 6em;
+    margin-bottom: 0.5em;
+  }
+  .game .menu button.secondary {
+    font-size: 3.6em;
+  }
+  .personal {
+    bottom: 6%;
+    font-size: 1.34em;
+  }
+  .sheet,
+  .bindings {
+    grid-template-columns: 1fr;
+  }
+  .sheet {
+    width: 100%;
+  }
+  .sheet h2 {
+    font-size: 7em;
+  }
+  .sheet .actions {
+    justify-content: space-between;
+    gap: 0.4em;
+  }
+  .bindings :is(th, td) {
+    padding: 0.55em 0.3em;
+  }
+  .game[data-phase='finish'] .results {
+    --game-rank-x: 23vw;
+    --game-rank-y: 20vh;
+  }
+  .results :is(header, .breakdown, .score-total, .next-rank) {
+    left: 5%;
+    width: 90%;
+  }
+  .results h2 {
+    font-size: 6.8em;
+  }
+  .game .results header p {
+    font-size: 2.6em;
+  }
+  .breakdown {
+    top: 14%;
+    height: 27%;
+    gap: 1em;
+  }
+  .score-row span,
+  .score-row s {
+    font-size: 2.95em;
+  }
+  .score-row small {
+    font-size: 2.5em;
+  }
+  .score-row strong {
+    font-size: 4.25em;
+  }
+  .score-total {
+    top: 43%;
+    height: 8.6%;
+  }
+  .score-total strong {
+    font-size: 7.4em;
+  }
+  .next-rank {
+    top: 53.4%;
+    font-size: 3.18em;
+  }
+  .stats {
+    top: 61%;
+    width: 44%;
+    height: 23%;
+    left: 5%;
+    grid-template-columns: 1fr;
+    padding: 1.8em;
+  }
+  .best-bank {
+    font-size: 2.8em;
+  }
+  .best-bank strong {
+    font-size: 1.4em;
+    margin-top: 0.25em;
+  }
+  .stats span {
+    font-size: 2.65em;
+    justify-content: space-between;
+  }
+  .results .stamp {
+    font-size: 1.21vw;
+  }
+  .results .record {
+    top: 81%;
+    left: 73%;
+    font-size: 3.7em;
+  }
+  .results .actions {
+    justify-content: space-between;
+    gap: 0.4em;
+    bottom: 5%;
+  }
+}
+@media (max-aspect-ratio: 1/1), (max-width: 760px) {
+  .game .results .actions { justify-content: space-between; gap: 0.4em; }
+  .game .results .actions button {
+    flex-direction: column;
+    gap: 0.32em;
+    font-size: min(3.25vw, 2.7em);
+    padding-inline: 0.45em;
+  }
+}

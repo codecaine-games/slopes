@@ -1,0 +1,61 @@
+@import './style/brand.css';
+@import './style/hud.css';
+@import './style/screens.css';
+@import './style/input.css';
+@import './style/maps.css';
+@import './style/lesson.css';
+@import './style/glyphs.css';
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--ds-color-surface-inset);
+  font-family: var(--ds-font-family-sans);
+}
+.game {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: var(--game-paper);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+.game > section,
+.loading,
+.debug {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+.game .loading:not(:empty) {
+  display: grid;
+  place-items: center;
+  padding: var(--ds-space-8);
+  background: var(--game-ink);
+  color: var(--game-spark);
+  font: italic 800 max(var(--ds-space-5), 3 * var(--game-u))/1.15 var(--game-font-display);
+  text-align: center;
+}
+.game:has(.debug:not([hidden])) .hud {
+  visibility: hidden;
+}
+.debug:not([hidden]) {
+  --game-edge: min(4vw, var(--ds-space-10));
+  display: block;
+  inset: var(--game-edge) auto auto var(--game-edge);
+  margin: 0;
+  max-width: 94%;
+  max-height: 73%;
+  overflow: auto;
+  padding: var(--ds-space-3);
+  background: var(--game-plate);
+  font: var(--ds-font-size-micro)/1.55 var(--ds-font-family-mono);
+}

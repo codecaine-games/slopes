@@ -1,0 +1,560 @@
+.game section.hud {
+  --game-tier: var(--game-tier-0);
+  --game-factor-size: 6.3em;
+  --game-pack-width: 43em;
+  --game-inset: 3em;
+  --game-outline: calc(0.65 * var(--game-u));
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+  animation: none;
+  font: 700 var(--game-u)/1 var(--game-font-label);
+  color: var(--game-paper);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.game[data-phase='ski'] section.hud { display: block; }
+.game section.hud[data-tier='1'] { --game-tier: var(--game-tier-1); --game-pack-width: 44.65em; --game-factor-size: 6.8em; }
+.game section.hud[data-tier='2'] { --game-tier: var(--game-tier-2); --game-pack-width: 46.3em; --game-factor-size: 7.2em; }
+.game section.hud[data-tier='3'] { --game-tier: var(--game-tier-3); --game-pack-width: 47.95em; --game-factor-size: 7.6em; }
+.game section.hud[data-tier='4'] { --game-tier: var(--game-tier-4); --game-pack-width: 49.6em; --game-factor-size: 8em; }
+.game section.hud[data-tier='5'] { --game-tier: var(--game-tier-5); --game-pack-width: 51.25em; --game-factor-size: 8.35em; }
+.game section.hud[data-tier='6'] { --game-tier: var(--game-tier-6); --game-pack-width: 52.9em; --game-factor-size: 8.65em; }
+.game section.hud[data-tier='7'] { --game-tier: var(--game-tier-7); --game-pack-width: 54.55em; --game-factor-size: 9em; }
+.hud .hud-display,
+.hud .hud-label {
+  paint-order: stroke fill;
+  -webkit-text-stroke: min(0.2em, var(--game-outline)) var(--game-ink);
+  text-shadow: var(--game-extrude);
+}
+.hud .hud-display {
+  font-family: var(--game-font-display);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.9;
+}
+.hud .hud-label {
+  font-family: var(--game-font-label);
+  font-size: max(2.25em, var(--ds-font-size-micro));
+  letter-spacing: 0.06em;
+  text-shadow: 0.1em 0.13em var(--game-ink);
+}
+.hud-digits { display: flex; justify-content: center; }
+.hud-digits span { width: 0.6em; text-align: center; }
+.hud-digits .hud-comma { width: 0.27em; }
+.hud-digits span:empty { display: none; }
+
+/* Skew the backplates without shearing the italic faces a second time. */
+.hud-peak::before, .hud-flash, .hud-controls::before,
+.hud-pack::before, .hud-speed::before, .hud-bot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--game-plate);
+  transform: skewX(var(--game-lean));
+  z-index: -1;
+}
+.hud-header {
+  display: flex;
+  position: absolute;
+  top: 2.65em;
+  inset-inline: var(--game-inset);
+  align-items: center;
+}
+.hud-peak, .hud-controls, .hud-speed, .hud-pack, .hud-bot {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+}
+.hud-peak {
+  margin-left: 2.2em;
+  height: 6.5em;
+  width: 24.8em;
+  padding-left: 2em;
+  justify-content: center;
+  z-index: 1;
+}
+.hud-peak::before { border-left: var(--game-edge) solid var(--game-fuse); }
+.hud-flash { background: var(--game-spark); }
+.hud-score { font-size: 4.85em; }
+.hud-score[data-rolling='yes'] { color: var(--game-spark); }
+.hud-icon {
+  position: absolute;
+  left: -2.8em;
+  width: 5.3em;
+  stroke: var(--game-ink);
+  fill: var(--game-fuse);
+  transform: rotate(-7deg);
+}
+.hud-snowcap { fill: var(--game-paper); stroke: none; }
+.hud-burst {
+  position: absolute;
+  left: -4.45em;
+  width: 8.8em;
+  height: 8.8em;
+  background: radial-gradient(var(--game-paper) 18%, var(--game-spark) 20% 55%, var(--game-fuse));
+  clip-path: polygon(52% 0, 61% 29%, 89% 9%, 74% 39%, 100% 46%, 73% 57%, 93% 85%, 59% 71%, 50% 100%, 39% 70%, 7% 91%, 26% 58%, 0 47%, 32% 37%, 17% 10%, 44% 29%);
+}
+.hud-run {
+  position: relative;
+  height: 1.15em;
+  flex: 1;
+  max-width: 45em;
+  background: var(--game-plate);
+  outline: 0.28em solid var(--game-ink);
+  transform: skewX(var(--game-lean));
+}
+.hud-burning, .hud-tip, .hud-speed-bar {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+}
+.hud-burning { background: linear-gradient(90deg, var(--game-fuse), var(--game-spark)); }
+.hud-marker {
+  position: absolute;
+  width: 3.45em;
+  aspect-ratio: 1;
+  left: -1.725em;
+  top: -1.15em;
+  background: radial-gradient(var(--game-paper) 20%, var(--game-spark) 24% 36%, transparent 68%);
+}
+.hud-marker::before {
+  position: absolute;
+  inset: -0.35em;
+  content: '';
+  background: var(--game-spark);
+  clip-path: polygon(50% 0, 55% 43%, 98% 50%, 57% 55%, 50% 100%, 44% 56%, 0 50%, 43% 44%);
+  z-index: -1;
+}
+.hud .hud-gate {
+  margin-inline: 0.95em;
+  padding: 0.25em 0.6em;
+  color: var(--game-lime);
+  background: var(--game-plate);
+  border-left: var(--game-edge) solid;
+  font-size: 2.6em;
+  transform: skewX(var(--game-lean));
+}
+.hud-controls {
+  height: 5.9em;
+  width: 20em;
+  margin-left: auto;
+  justify-content: flex-end;
+}
+.hud-controls::before, .hud-speed::before { border-right: var(--game-edge) solid var(--game-ice); }
+.hud .hud-clock { font-size: 3.3em; letter-spacing: 0; }
+.hud .hud-pause {
+  display: grid;
+  place-items: center;
+  font-size: inherit;
+  height: 100%;
+  width: 5.5em;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  transform: skewX(var(--game-lean));
+  cursor: pointer;
+  pointer-events: auto;
+}
+.hud-pause::before {
+  content: '';
+  height: 2.2em;
+  width: 0.65em;
+  border-inline: 0.62em solid var(--game-ice);
+}
+.hud-pause:is(:hover,:focus-visible)::before { border-color: var(--game-spark); }
+.hud .hud-bot {
+  position: absolute;
+  right: 0.7em;
+  top: 100%;
+  padding: 0.3em 0.7em;
+  color: var(--game-ice);
+  border-left: var(--game-edge) solid;
+}
+.hud .hud-speed {
+  position: absolute;
+  bottom: calc(var(--game-inset) + 0.85em);
+  right: var(--game-inset);
+  width: 18em;
+  height: 8.5em;
+  align-items: baseline;
+  justify-content: flex-end;
+  padding: 1em 1.6em 0 0;
+  gap: 0.75em;
+  color: var(--game-ice);
+}
+.hud-speed[data-hot="yes"] .hud-velocity { color: var(--game-lime); }
+.hud .hud-velocity { color: var(--game-paper); font-size: 5.9em; }
+.hud-track {
+  position: absolute;
+  inset: auto 1.1em 0 -0.65em;
+  height: calc(2 * var(--game-edge));
+  background: var(--game-ink);
+}
+.hud-speed-bar { background: var(--game-ice); }
+.hud-speed[data-hot="yes"] .hud-speed-bar { background: var(--game-lime); }
+.hud-target {
+  position: absolute;
+  inset-block: -55%;
+  width: var(--game-edge);
+  background: var(--game-lime);
+  transform: skewX(var(--game-lean));
+}
+.hud-target .hud-label {
+  position: absolute;
+  top: 80%;
+  transform: translateX(-50%);
+  color: var(--game-lime);
+  background: var(--game-ink);
+  padding: 0.05em 0.35em;
+  font-size: 1.7em;
+}
+
+/* Keep awards, trick labels and the whole points flight in the left third. */
+.hud-cluster {
+  --game-cluster-unit: min(0.68vw, 1.15vh);
+  font-size: var(--game-cluster-unit);
+  position: absolute;
+  left: 16.6%;
+  bottom: 3.3em;
+  width: min(var(--game-pack-width), 28.8vw);
+  translate: -50% 0;
+  text-align: center;
+}
+.hud-pack {
+  height: 9.8em;
+  justify-content: space-between;
+}
+.hud-pack::before {
+  border-bottom: calc(var(--game-edge) * 1.5) solid var(--game-tier);
+  box-shadow: calc(var(--game-edge) * 1.25) var(--game-edge) var(--game-ink);
+}
+.hud-pips { display: none; }
+.hud-pack[data-mode='badge'] {
+  margin: auto;
+  width: 55%;
+  height: 10.75em;
+}
+.hud-pack[data-mode='badge'] .hud-column { display: none; }
+.hud-pack[data-mode='badge'] .hud-multiplier { bottom: calc(50% - 0.32em); }
+.hud-pack[data-mode='badge'] .hud-pips {
+  display: flex;
+  position: absolute;
+  inset: auto 11% 1.26em 6%;
+  gap: 0.32em;
+  height: 1.08em;
+  transform: skewX(var(--game-lean));
+}
+.hud-pips i { flex: 1; background: var(--game-tier); opacity: 0.24; }
+.hud-pips i[data-filled='yes'] { opacity: 1; }
+.hud-column, .hud-pack::before { transform-origin: bottom; }
+.hud-pack[data-mode='lost']::before { border-color: var(--game-loss); }
+.hud-pack[data-mode='lost'] :is(.hud-display,.hud-label) { color: var(--game-loss); }
+.hud-pack[data-falling='yes']::before, .hud-pack[data-falling='yes'] .hud-label { visibility: hidden; }
+.hud-factor span, .hud-times { display: inline-block; }
+.hud-multiplier[data-step='yes']::before {
+  content: '';
+  position: absolute;
+  inset: -0.05em -0.12em -0.08em;
+  z-index: -1;
+  background: linear-gradient(var(--game-tier), var(--game-ink) 24% 80%, var(--game-tier));
+  clip-path: polygon(0 14%,32% 29%,39% 0,51% 24%,72% 3%,69% 30%,100% 15%,82% 51%,96% 81%,68% 74%,64% 98%,48% 78%,31% 100%,30% 75%,4% 87%,17% 51%);
+}
+.hud-multiplier[data-step='yes']::after {
+  content: '!';
+  position: absolute;
+  top: -0.04em;
+  margin-left: 0.05em;
+  font-size: 0.7em;
+  transform: rotate(7deg);
+}
+.hud-column { width: 35%; color: var(--game-fuse); }
+.hud-charge { font-size: 3.95em; }
+.hud-charge:has(span:nth-last-child(6):not(:empty)) { font-size: 3.6em; }
+.hud-risk:has(span:nth-last-child(7):not(:empty)) { font-size: 3.1em; }
+.hud-score:has(span:nth-last-child(9):not(:empty)) { font-size: 4em; }
+.hud-risk { font-size: 3.55em; }
+.hud-column .hud-label { margin-top: 0.38em; }
+.hud-column:nth-child(2) .hud-label, .hud-risk { color: var(--game-paper); }
+.hud .hud-multiplier {
+  position: absolute;
+  width: 1.7em;
+  left: 50%;
+  margin-left: -0.85em;
+  bottom: calc(50% - 0.42em);
+  color: var(--game-tier);
+  font-size: max(7.8em, var(--game-factor-size));
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+.hud-times, .hud-heat::before {
+  font-size: 0.64em;
+  vertical-align: 0.08em;
+  margin-right: 0.11em;
+}
+.hud-heat::before { content: '×'; }
+.hud-heat::after { content: '10'; }
+.hud-sweep { display: none; }
+.hud[data-tier='7'] .hud-multiplier {
+  text-shadow: var(--game-extrude), 0.16em 0.19em var(--game-hot), -0.065em -0.05em var(--game-spark);
+}
+.hud[data-tier='7'] .hud-sweep {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(110deg, transparent 25%, var(--game-ink) 50%, transparent 75%);
+}
+.hud-heat {
+  background: linear-gradient(var(--game-spark) 30%, var(--game-hot) 78%);
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+}
+.hud-trick {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  padding-bottom: 2.15em;
+  transform-origin: bottom;
+}
+.hud .hud-tags {
+  display: flex;
+  justify-content: center;
+  gap: 0.55em;
+  color: var(--game-ice);
+  font-size: 3.5em;
+  margin-bottom: 0.35em;
+}
+.hud-tags span:not(:empty) {
+  padding: 0.12em 0.55em 0.2em;
+  border-left: var(--game-edge) solid;
+  transform: skewX(var(--game-lean));
+  background: var(--game-ink);
+}
+.hud-fresh { color: var(--game-lime); }
+.hud .hud-line {
+  position: relative;
+  isolation: isolate;
+  padding: 0.02em 0.18em 0.12em;
+  font-size: 7.6em;
+  letter-spacing: -0.035em;
+  color: var(--game-ice);
+  transform: rotate(-3deg);
+}
+.hud-line::before {
+  content: '';
+  position: absolute;
+  inset: 0.1em -0.08em -0.06em;
+  background: linear-gradient(110deg, var(--game-ink) 25%, var(--game-plate) 95%);
+  border-bottom: 0.075em solid var(--game-tier);
+  transform: skewX(-14deg);
+  z-index: -1;
+}
+.hud-rotation:not(:empty) {
+  display: block;
+  color: var(--game-paper);
+}
+.hud-trick[data-quality='live'] .hud-name { color: var(--game-paper); }
+.hud-trick:is([data-quality='heavy'],[data-quality='sketchy']) :is(.hud-name,.hud-quality),
+.hud-points { color: var(--game-spark); }
+.hud-points {
+  display: inline-block;
+  margin-left: 0.3em;
+  transform-origin: center;
+  font-size: 0.69em;
+  vertical-align: 0.08em;
+}
+.hud .hud-balance {
+  position: absolute;
+  left: 20%;
+  top: auto;
+  bottom: 33em;
+  width: 60%;
+  height: 1.05em;
+  background: linear-gradient(90deg, var(--game-fuse), var(--game-spark) 37%, var(--game-ice) 37% 63%, var(--game-spark) 63%, var(--game-fuse));
+  outline: 0.3em solid var(--game-ink);
+}
+.hud-balance .hud-needle { position: absolute; inset: 0; width: 100%; height: auto; background: none; }
+.hud-needle::before {
+  content: '';
+  position: absolute;
+  top: -1em;
+  left: calc(50% - 0.67em);
+  width: 0.7em;
+  height: 2.5em;
+  border: 0.32em solid var(--game-ink);
+  background: var(--game-paper);
+}
+
+/* Group the burst with the score counter. The punch darkens the edges. */
+.hud-punch {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 46%, var(--game-plate) 83%, var(--game-spark) 112%);
+}
+.hud-banner {
+  position: absolute;
+  top: 22%;
+  left: 17%;
+  text-align: center;
+  transform-origin: top center;
+  width: max-content;
+}
+.hud-headline { position: relative; }
+.hud-rays {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 117%;
+  aspect-ratio: 1;
+}
+.hud-rays::before, .hud-rays::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--burst-angle));
+  background: var(--game-ink);
+  clip-path: polygon(50% 0,56% 20%,65% 8%,68% 26%,85% 14%,78% 33%,100% 31%,82% 44%,98% 54%,80% 59%,94% 76%,72% 70%,77% 91%,59% 78%,54% 100%,44% 80%,30% 97%,32% 74%,13% 85%,24% 66%,0 68%,18% 52%,1% 41%,23% 37%,7% 18%,32% 26%,29% 6%,44% 20%);
+}
+.hud-rays::after {
+  inset: 5%;
+  background: radial-gradient(ellipse, var(--game-spark) 22%, var(--game-fuse) 48%, var(--game-ember) 74%);
+}
+.hud-call { font-size: 11em; color: var(--game-spark); }
+.hud-banner[data-event='lost'] .hud-rays::after { background: var(--game-loss); }
+.hud-banner[data-event='step'] .hud-rays::after {
+  background: linear-gradient(var(--game-tier), var(--game-ink) 32% 68%, var(--game-tier));
+}
+.hud-banner[data-size='small'] .hud-rays { display: none; }
+.hud-value:empty, .hud-hot:empty { display: none; }
+.hud-value { position: relative; width: max-content; font-size: 6.5em; margin: 0.43em auto 0; }
+.hud .hud-hot {
+  width: max-content;
+  font-size: 2.75em;
+  margin: 0.68em auto 0;
+  padding: 0.15em 0.55em 0.22em;
+  color: var(--game-lime);
+  background: var(--game-plate);
+  border-left: var(--game-edge) solid;
+  transform: skewX(var(--game-lean));
+}
+.hud-banner[data-event='lost'] .hud-hot {
+  color: var(--game-paper);
+  border-color: var(--game-loss);
+  font-size: 3.7em;
+  margin-top: 0.5em;
+}
+.hud-banner[data-event='step'] .hud-call { color: var(--game-tier); font-size: 9em; }
+.hud-banner[data-event='lost'] .hud-call { color: var(--game-paper); transform: rotate(5deg); }
+.hud-banner[data-event='lost'] .hud-value { color: var(--game-loss); }
+.hud-banner[data-size='wide'] .hud-call { font-size: 10.4em; }
+.hud-banner[data-size='small'] .hud-call { font-size: 3.7em; transform: none; }
+
+@media (max-width: 900px), (max-height: 500px) {
+  .game section.hud { --game-inset: 2em; }
+  .hud-header { top: 1.85em; }
+  .hud .hud-gate { display: none; }
+  .hud .hud-speed { width: 15em; height: 6.6em; bottom: 4.4em; gap: 0.45em; }
+  .hud .hud-velocity { font-size: 4.6em; }
+  .hud-speed .hud-label { font-size: 1.95em; }
+  .hud-column .hud-label { font-size: 2.85em; margin-top: 0.14em; }
+  .hud-run { max-width: none; margin-right: 2em; }
+  .hud-cluster { bottom: 3.2em; }
+  .hud-banner { top: 24%; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .hud-call { font-size: min(12em, 16vw); }
+  .hud-banner[data-size='wide'] .hud-call,
+  .hud-banner[data-event='step'] .hud-call { font-size: min(9em, 13vw); }
+  .hud-controls { width: 19em; height: 7em; }
+  .hud .hud-clock { font-size: 2.95em; }
+  .hud-cluster {
+    --game-cluster-unit: min(0.63vh, 1.45vw);
+    width: var(--game-pack-width);
+    left: 50%;
+    bottom: 2.5em;
+  }
+  .hud-pack { height: 9em; }
+  .hud-banner { top: max(14%, 19vw); left: 26%; }
+  .hud .hud-pause { width: 6.8em; }
+  .hud .hud-tags { font-size: 3em; margin-bottom: 0.22em; }
+  .hud-banner[data-event="lost"] .hud-hot { font-size: 4.25em; }
+  .hud .hud-speed { bottom: auto; top: 10em; }
+  .hud .hud-bot { right: auto; left: 1.25em; top: 120%; }
+  .hud .hud-line { font-size: 4.8em; transform: none; }
+  .hud .hud-balance { bottom: 25em; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .hud-call { font-size: 7.5em; }
+  .hud-value { font-size: 4.8em; }
+  .hud-banner { top: 26%; }
+}
+
+/* All four strips use the same local coordinates, with their hot side facing out. */
+.hud-embers { display: none; position: absolute; inset: 0; }
+.hud:is([data-tier='3'],[data-tier='4'],[data-tier='5'],[data-tier='6'],[data-tier='7']) .hud-embers {
+  display: block;
+  --game-depth: 1.8em;
+}
+.hud[data-tier='4'] .hud-embers { --game-depth: 2.4em; }
+.hud[data-tier='5'] .hud-embers { --game-depth: 3.1em; }
+.hud[data-tier='6'] .hud-embers { --game-depth: 4em; }
+.hud[data-tier='7'] .hud-embers { --game-depth: 6.4em; --game-tier: var(--game-hot); }
+.hud-embers i {
+  position: absolute;
+  width: 100vw;
+  height: var(--game-depth);
+  background: linear-gradient(var(--game-tier), transparent);
+  transform-origin: top left;
+}
+.hud-embers i:nth-child(2) { width: 100vh; left: 100%; transform: rotate(90deg); }
+.hud-embers i:nth-child(3) { left: 100%; top: 100%; transform: rotate(180deg); }
+.hud-embers i:nth-child(4) { width: 100vh; top: 100%; transform: rotate(-90deg); }
+.hud[data-tier='7'] .hud-embers i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--game-spark), var(--game-fuse) 23%, var(--game-hot) 75%);
+  /* Reuse one alpha mask. Clipping the four full-width polygons on
+     the first ×10 frame stalls the turn through the gate. */
+  mask: url('./embers.webp?inline') 0 0 / 100% 100% no-repeat;
+}
+.hud-blaze, .hud-fire { display: none; }
+.hud[data-tier='7'] .hud-blaze {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: skewX(var(--game-lean));
+  z-index: -1;
+  border-bottom: var(--game-edge) solid var(--game-spark);
+}
+.hud-streak {
+  position: absolute;
+  inset: 0 -50%;
+  background: repeating-linear-gradient(105deg, var(--game-hot), var(--game-fuse) 13%, var(--game-spark) 25%, var(--game-hot) 50%);
+}
+.hud[data-tier='7'] .hud-fire {
+  display: block;
+  position: absolute;
+  left: -4em;
+  bottom: 0;
+  width: 8.25em;
+  height: 10.8em;
+  transform-origin: bottom;
+  background: linear-gradient(var(--game-hot), var(--game-fuse) 28%, var(--game-spark) 50%);
+  clip-path: polygon(0 77%,5% 25%,22% 46%,26% 13%,36% 33%,68% 0,61% 39%,94% 14%,81% 53%,100% 48%,90% 88%,45% 100%);
+}
+.hud[data-tier='7'] .hud-icon { fill: var(--game-spark); }
+.hud[data-tier='7'] .hud-pack::before {
+  border-color: var(--game-spark);
+  box-shadow: var(--game-edge) var(--game-edge) var(--game-hot), calc(-1 * var(--game-edge)) calc(-1 * var(--game-edge)) var(--game-fuse);
+}

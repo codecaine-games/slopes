@@ -1,0 +1,356 @@
+/* The controls screen uses the same plates and type as the score display. */
+.controls:not([data-screen='edit']) .pad-editor,
+.controls:not([data-screen='listen']) .pad-prompt,
+.controls[data-screen='listen'] .pad-nav,
+.controls:is([data-screen='edit'], [data-screen='listen']) .sheet,
+.game:not([data-phase='ski']) .ride-hints,
+.game:has(.debug:not([hidden])) .ride-hints {
+  display: none;
+}
+.game .controls {
+  grid-template-rows: 1fr auto;
+  gap: var(--ds-space-3);
+}
+.game .sheet {
+  grid-template-columns: 1fr auto;
+  gap: 1.1em 2em;
+}
+.game .sheet h2 {
+  font-size: 4.7em;
+}
+.game .sheet .actions {
+  gap: 0.65em;
+  flex-wrap: wrap;
+}
+.game .sheet .actions button {
+  font-size: max(var(--ds-font-size-ui-lg), 1.8em);
+}
+.game .sheet .actions .primary {
+  font-size: 2.2em;
+}
+.game .bindings {
+  gap: 1em 2em;
+}
+.game .bindings td {
+  width: auto;
+  white-space: normal;
+}
+.game .bindings td:last-child kbd {
+  color: var(--game-spark);
+}
+.game[data-device='pad'] .bindings td:last-child kbd {
+  color: var(--game-ice);
+}
+.game .device-name,
+.pad-nav,
+.pad-status,
+.pad-chords,
+.game .pad-prompt p {
+  color: var(--game-ice);
+  font: 700 max(var(--ds-font-size-ui-lg), 1.65em)/1.25 var(--game-font-label);
+  letter-spacing: 0.06em;
+}
+.game .device-name {
+  justify-self: end;
+  grid-column: 2;
+  grid-row: 2;
+}
+.game .paused-score {
+  grid-column: 1;
+  grid-row: 2;
+}
+.game .pad-nav,
+.game .pad-status,
+.game .pad-chords,
+.game .device-name {
+  background: var(--game-plate);
+  padding: 0.42em 0.8em;
+}
+.game .pad-nav {
+  text-align: center;
+  justify-self: center;
+  color: var(--game-paper);
+  white-space: pre-wrap;
+}
+.pad-editor,
+.pad-prompt {
+  margin: auto;
+  width: min(100%, 100 * var(--game-u));
+  display: grid;
+  gap: 1em;
+}
+.pad-title,
+.presets,
+.tuning {
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+}
+.pad-title {
+  justify-content: space-between;
+}
+.game .pad-title h2,
+.game .pad-prompt h2 {
+  font-size: 4.9em;
+}
+.presets button,
+.tuning button {
+  flex: 1;
+}
+.game .pad-editor button:not(.primary) {
+  background: var(--game-plate);
+  border-bottom: var(--game-edge) solid var(--game-ice);
+  font-size: max(var(--ds-font-size-ui-lg), 1.9em);
+}
+.game .pad-editor button[aria-pressed='true'] {
+  background: var(--game-lime);
+  color: var(--game-ink);
+  border-color: var(--game-ink);
+}
+.pad-rows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45em;
+}
+.game .controls :is(.tuning, .pad-rows) button:not(.primary) {
+  font: 700 max(var(--ds-font-size-ui-lg), 1.7em)/1 var(--game-font-label);
+  border: 0;
+}
+.game .controls .pad-rows button:not(.primary) {
+  justify-content: space-between;
+  padding-inline: 0.8em;
+  gap: 0.3em;
+}
+.game .pad-rows kbd {
+  color: var(--game-ice);
+  font: inherit;
+}
+.game .pad-editor button:disabled {
+  opacity: 0.63;
+  cursor: default;
+}
+.game .pad-prompt {
+  background: var(--game-plate);
+  text-align: center;
+  justify-items: center;
+  gap: 2em;
+  padding: 4em;
+  border-left: var(--game-edge) solid var(--game-fuse);
+}
+.game[data-device='pad'] :is(.cover, .results, .controls) button:focus,
+.game .pad-editor button:enabled:is(:focus-visible, :hover) {
+  outline: var(--ds-border-width-focus) solid var(--game-paper);
+  outline-offset: var(--ds-space-1);
+  background: var(--game-ice);
+  color: var(--game-ink);
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+}
+.game[data-device='pad'] button:focus .blink {
+  display: none;
+}
+.game .pad-editor button:is(:focus, :hover) kbd {
+  color: inherit;
+}
+.ride-hints {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5%;
+  transform: translateX(-50%);
+  background: var(--game-plate);
+  font: 700 max(var(--ds-font-size-micro), 1.45 * var(--game-u))/1 var(--game-font-label);
+  color: var(--game-paper);
+  padding: 0.45em 0.9em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.ride-hints::after {
+  position: absolute;
+  content: '';
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--game-edge);
+  background: var(--game-lime);
+  transform-origin: left;
+  transform: scaleX(var(--charge, 0));
+}
+.ride-hints kbd {
+  font: inherit;
+  display: inline-block;
+  margin-right: 0.32em;
+}
+.ride-hints span + kbd {
+  margin-left: 1em;
+}
+@media (max-aspect-ratio: 1/1) {
+  .game .sheet {
+    grid-template-columns: 1fr;
+  }
+  .game .sheet .actions {
+    justify-content: start;
+  }
+  .game .device-name,
+  .game .paused-score {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+  .game .pad-rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .game .tuning,
+  .game .presets {
+    flex-wrap: wrap;
+  }
+  .game .pad-rows span {
+    white-space: normal;
+    text-align: left;
+  }
+  .ride-hints {
+    bottom: auto;
+    top: 21%;
+  }
+}
+
+.game[data-phase='paused'] .debug:not([hidden]) {
+  display: none;
+}
+.game .cover .pad-invite {
+  left: auto;
+  right: 4%;
+  bottom: 5%;
+  background: var(--game-plate);
+  border-left: var(--game-edge) solid var(--game-ice);
+  padding: 0.5em 1em;
+  font-size: max(var(--ds-font-size-ui-lg), 1.65em);
+}
+.game[data-device='pad'] .pad-invite {
+  display: none;
+}
+.game .pad-editor .pad-rows button:focus kbd {
+  color: inherit;
+}
+@media (max-aspect-ratio: 1/1) {
+  .game .cover .pad-invite {
+    left: 5.5%;
+    right: auto;
+    bottom: 1%;
+  }
+}
+/* The pack viewer leaves the right side open for the live skier. */
+.game .controls:not([data-screen='clips']) .clip-check,
+.game .controls[data-screen='clips'] :is(.sheet, .pad-nav) {
+  display: none;
+}
+.game .controls[data-screen='clips'] {
+  background: linear-gradient(90deg, var(--game-wash), transparent 65%);
+  padding: 3vh 3vw;
+  grid-template-rows: 1fr;
+}
+.game .clip-check {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  grid-template-rows: 1fr auto;
+  outline: none;
+  gap: 1em;
+  align-items: center;
+}
+.game .clip-panel {
+  background: var(--game-plate);
+  padding: 1.4em;
+  border-left: var(--game-edge) solid var(--game-ice);
+}
+.game .clip-panel h2 {
+  font-size: 3.2em;
+}
+.game .clip-number {
+  color: var(--game-lime);
+  font-size: 1.65em;
+  padding-block: 0.5em;
+  letter-spacing: 0.08em;
+}
+.game .clip-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.game .clip-list button {
+  justify-content: start;
+  font: 700 max(var(--ds-font-size-ui-lg), 1.54em)/1.1 var(--game-font-label);
+  min-height: 0;
+  padding: 0.41em 0.6em;
+  white-space: pre;
+  overflow: hidden;
+}
+.game .clip-list button:nth-child(odd) {
+  background: var(--game-stripe);
+}
+.game .clip-list button[aria-current='true'] {
+  color: var(--game-ink);
+  background: var(--game-ice);
+}
+.game .clip-route {
+  border-top: var(--game-edge) solid var(--game-ice);
+  margin-top: 0.6em;
+  padding-top: 0.7em;
+  font-size: max(var(--ds-font-size-ui-lg), 1.52em);
+  line-height: 1.2;
+  min-height: 6.6em;
+}
+.game .clip-name {
+  color: var(--game-spark);
+  overflow-wrap: anywhere;
+}
+.game .clip-pad {
+  color: var(--game-ice);
+  padding-block: 0.38em;
+}
+.game .clip-camera {
+  align-self: start;
+  justify-self: end;
+  background: var(--game-plate);
+}
+.game .clip-nav {
+  grid-column: 1/-1;
+  font-size: max(var(--ds-font-size-ui-lg), 1.7em);
+  justify-self: center;
+  background: var(--game-plate);
+  padding: 0.5em 1em;
+  white-space: pre-wrap;
+}
+.game .sheet .actions {
+  gap: 0.52em;
+}
+.game .sheet .actions button {
+  font-size: max(var(--ds-font-size-ui-lg), 1.66em);
+}
+.game .bindings :is(th, td) {
+  padding: 0.12em 0.5em;
+}
+.game .bindings table {
+  font-size: max(var(--ds-font-size-ui-lg), 1.34em);
+}
+.game .bindings th:first-child {
+  width: 45%;
+}
+@media (max-aspect-ratio: 1/1) {
+  .game .clip-check {
+    grid-template-columns: 1fr;
+    grid-template-rows: 42vh auto auto;
+  }
+  .game .clip-panel {
+    grid-row: 2;
+  }
+  .game .clip-list button {
+    font-size: var(--ds-font-size-ui-lg);
+  }
+  .game .clip-nav {
+    white-space: normal;
+    line-height: 1.3;
+  }
+}
+.game .pad-chords {
+  color: var(--game-lime);
+  letter-spacing: 0.025em;
+}

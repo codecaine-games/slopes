@@ -1,0 +1,177 @@
+/* The trail illustration and the run list share the width of the start gate. */
+.game[data-phase='maps'] .map-screen {
+  --map-unit: min(1vw, 1.4vh);
+  display: grid;
+  grid-template-columns: minmax(0, 41fr) minmax(0, 53fr);
+  align-items: center;
+  gap: 5%;
+  padding: 4vh 5.5vw;
+  background:
+    linear-gradient(110deg, var(--game-plate) 4%, var(--game-wash) 53%, transparent),
+    var(--game-wash) url(../title/boot-wide.webp) center / cover;
+  overflow: auto;
+  font: 700 var(--map-unit)/1 var(--game-font-label);
+  text-transform: uppercase;
+}
+.map-art {
+  min-width: 0;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: min(100%, 93vh);
+  aspect-ratio: 18 / 17;
+  border: 0.52em solid var(--game-paper);
+  box-shadow: 0.7em 0.8em var(--game-ink);
+  background: var(--game-ice);
+  rotate: 1deg;
+  overflow: hidden;
+}
+.map-panel {
+  position: relative;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: center;
+  width: min(100%, 40em);
+  display: grid;
+  gap: 2.4em;
+}
+.map-panel h2 {
+  font: italic 900 5.3em/1 var(--game-font-display);
+  margin: 0 0 0.2em;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.13em var(--game-ink);
+  text-shadow: var(--game-extrude);
+  white-space: nowrap;
+}
+.map-list {
+  display: grid;
+  gap: 0.85em;
+}
+.map-panel button {
+  position: relative;
+  cursor: pointer;
+  text-transform: uppercase;
+  font: italic 900 1.9em/1 var(--game-font-display);
+  color: inherit;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.55em 0.6em;
+  isolation: isolate;
+  white-space: nowrap;
+}
+.map-panel button::before {
+  content: '';
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  transform: skewX(var(--game-lean));
+  background: var(--game-plate);
+}
+.map-list button {
+  font-size: 2.65em;
+  transition: translate var(--game-slam) ease-out;
+}
+.map-list button[aria-pressed='true'] {
+  translate: 0.43em 0;
+  color: var(--game-ink);
+}
+.map-list button[aria-pressed='true']::before {
+  background: var(--game-paper);
+  border-left: 0.28em solid var(--game-fuse);
+}
+.map-list button strong { font: inherit; }
+.map-list button span {
+  margin-left: auto;
+  font: 700 0.58em/1 var(--game-font-label);
+  letter-spacing: 0.04em;
+}
+.map-list i {
+  display: block;
+  width: 0.64em;
+  height: 0.64em;
+  background: var(--game-ice);
+  outline: 0.08em solid var(--game-paper);
+}
+.map-list .trail-circle { background: var(--game-lime); border-radius: 50%; }
+.map-list .trail-diamond { background: var(--game-ink); rotate: 45deg; }
+.map-info {
+  min-height: 4em;
+  margin-left: 0.3em;
+  text-shadow: 0 0.15em 0.4em var(--game-ink);
+}
+.map-panel p { margin: 0; }
+.map-details { font-size: 2.1em; letter-spacing: 0.05em; white-space: pre; }
+.map-panel .map-best {
+  color: var(--game-ice);
+  margin-top: 0.4em;
+  font-size: 1.55em;
+  letter-spacing: 0.06em;
+}
+.map-play { display: flex; gap: 1em; align-items: center; font-size: 0.94em; }
+.game[data-device='pad'] .map-play { font-size: 0.78em; }
+.map-play button { gap: 0.4em; padding-inline: 0.5em; }
+.map-play [data-action='start'] {
+  font-size: 2.65em;
+  color: var(--game-ink);
+}
+.map-play [data-action='start']::before {
+  background: var(--game-spark);
+  box-shadow: 0.15em 0.15em var(--game-ink);
+}
+.map-panel [data-action='back'] {
+  justify-self: start;
+  font-size: 1.55em;
+}
+.map-panel kbd {
+  padding: 0.24em 0.42em;
+  background: var(--game-ink);
+  color: var(--game-spark);
+  font: 700 max(var(--ds-space-3), 0.68em)/1 var(--game-font-label);
+}
+.map-panel button:is(:hover, :focus-visible) { color: var(--game-ink); }
+.map-panel button:is(:hover, :focus-visible)::before { background: var(--game-ice); }
+.map-panel button:focus-visible { outline: var(--ds-border-width-focus) solid var(--game-paper); }
+.map-panel button:active::before { background: var(--game-fuse); }
+
+@media (max-aspect-ratio: 1/1) {
+  .game[data-phase='maps'] .map-screen {
+    --map-unit: min(2.25vw, 1.23vh);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 2vh;
+    padding: 2vh 5vw;
+    background-image: linear-gradient(var(--game-wash), var(--game-plate)), url(../title/boot-tall.webp);
+  }
+  .map-art { grid-column: 1; width: min(100%, 50vh); }
+  .map-panel { grid-row: 2; gap: 1.1em; }
+  .map-panel h2 { font-size: 3.45em; }
+  .map-list { gap: 0.55em; }
+  .map-list button { font-size: 2.46em; padding-block: 0.39em; }
+  .map-panel [data-action='back'] { position: absolute; right: 5%; top: 0; font-size: 1.7em; }
+  .map-info { min-height: 2.2em; display: flex; align-items: center; justify-content: space-between; }
+  .map-details { font-size: 1.65em; }
+  .map-panel .map-best { margin: 0; font-size: 1.4em; }
+  .map-play { justify-content: space-between; font-size: 0.88em; }
+  .map-play [data-action='start'] { font-size: 2.55em; }
+  .map-panel kbd { padding-inline: 0.28em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-list button { transition: none; }
+}
+
+@media (max-width: 760px), (max-height: 480px) {
+  .game[data-device='pad'] .map-play { font-size: 0.88em; }
+  .game[data-device='pad'] .map-play button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.2em;
+    padding-block: 0.35em;
+    flex: 1;
+  }
+}

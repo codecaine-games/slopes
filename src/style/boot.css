@@ -1,0 +1,104 @@
+@import './brand.css';
+
+/* This small stylesheet and the still can paint before the scene modules arrive. */
+#boot {
+  /* Keep the skier in place when the live camera takes over at a narrower aspect. */
+  --gate-position: 70% center;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--game-ink);
+  background-size: cover;
+  background-position: var(--gate-position);
+  color: var(--game-paper);
+  font: bold var(--game-u)/1.2 var(--ds-font-family-sans, system-ui);
+}
+#boot picture, #boot picture img, #boot::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--gate-position);
+}
+#boot::after {
+  content: '';
+  background: linear-gradient(100deg, var(--game-wash), transparent 70%);
+}
+.boot-card {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 5.5%;
+  width: min(43%, 72vh);
+  transform: translateY(-50%);
+}
+.boot-card > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.boot-load {
+  margin: 9% 18% 0 3%;
+  padding: 0.72em 1em 0.85em;
+  background: var(--game-plate);
+  transform: skewX(var(--game-lean));
+  font-size: clamp(1em, 1.5vw, 1.95em);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.boot-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.boot-label span {
+  color: var(--game-spark);
+  font-size: 0.8em;
+}
+.boot-track {
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.52em;
+  height: 0.43em;
+  background: color-mix(in srgb, var(--game-paper) 25%, transparent);
+}
+.boot-track i {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  transform: scaleX(var(--loaded, 0.025));
+  background: linear-gradient(90deg, var(--game-fuse), var(--game-spark));
+}
+.boot-load a { color: var(--game-ice); }
+@media (max-aspect-ratio: 1/1) {
+  #boot { --gate-position: 60% center; }
+  #boot::after { background: linear-gradient(var(--game-wash), transparent 60%); }
+  .boot-card {
+    top: 6%;
+    width: min(86%, 61vh);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .boot-load {
+    margin: 6% 7% 0;
+    font-size: 3.5vw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .boot-track i { transition: transform var(--game-slam) linear; }
+  .boot-track::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 36%, var(--game-paper) 50%, transparent 64%);
+    animation: sweep-boot calc(12 * var(--game-slam)) linear infinite;
+  }
+  @keyframes sweep-boot {
+    from { transform: translateX(-66%); }
+    to { transform: translateX(66%); }
+  }
+}
+@media (scripting: none) {
+  .boot-load { display: none; }
+}

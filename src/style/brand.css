@@ -1,0 +1,68 @@
+/*
+ * Game identity tokens. This file is the one place that holds the arcade
+ * palette and display faces. Every other stylesheet reads these tokens or the
+ * design system's --ds-* tokens. Do not write a colour or a font elsewhere.
+ */
+@font-face {
+  font-family: Kanit;
+  font-weight: 800;
+  font-style: italic;
+  font-display: block;
+  src: url(../fonts/kanit-latin-800-italic.woff2) format('woff2');
+}
+@font-face {
+  font-family: Kanit;
+  font-weight: 900;
+  font-style: italic;
+  font-display: block;
+  src: url(../fonts/kanit-latin-900-italic.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 600;
+  font-display: block;
+  src: url(../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-weight: 700;
+  font-display: block;
+  src: url(../fonts/barlow-condensed-latin-700-normal.woff2) format('woff2');
+}
+.game, #boot {
+  --game-ink: #0a1020;
+  --game-paper: #ffffff;
+  --game-fuse: #ff5a1f;
+  --game-spark: #ffd23f;
+  --game-ice: #2bd9ff;
+  --game-lime: #b6ff3c;
+  --game-hot: #ff2e88;
+  --game-violet: #9a5cff;
+  --game-loss: #ff3b30;
+  --game-ember: #c81e0a;
+  --game-plate: color-mix(in srgb, var(--game-ink) 93%, transparent);
+  /* Chunky paint: a hard, stepped extrusion under every slam word and big number. No blur. */
+  --game-extrude:
+    0.035em 0.04em 0 var(--game-ink), 0.07em 0.08em 0 var(--game-ink), 0.105em 0.12em 0 var(--game-ink),
+    0.14em 0.16em 0 var(--game-ink);
+  /* Plates are solid ink with a thick accent edge. */
+  --game-edge: calc(var(--game-u) * 0.45);
+  --game-wash: color-mix(in srgb, var(--game-ink) 78%, transparent);
+  /* Multiplier ladder, cool to hot. Index = tier in LADDER. Red is only for loss. */
+  --game-tier-0: var(--game-paper);
+  --game-tier-1: var(--game-ice);
+  --game-tier-2: var(--game-lime);
+  --game-tier-3: var(--game-spark);
+  --game-tier-4: var(--game-fuse);
+  --game-tier-5: var(--game-hot);
+  --game-tier-6: var(--game-violet);
+  --game-tier-7: var(--game-paper);
+  --game-font-display: Kanit, var(--ds-font-family-sans);
+  --game-font-label: 'Barlow Condensed', var(--ds-font-family-sans);
+  /* The forward lean of every plate and word. */
+  --game-lean: -10deg;
+  /* One HUD unit. Sizes scale with the short side of the screen, never below phone legibility. */
+  --game-u: clamp(5.2px, 0.69vw + 0.2vh, 14.4px);
+  --game-slam: 110ms;
+  --game-punch: 80ms;
+}

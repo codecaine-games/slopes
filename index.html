@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Choose a run, check the trail map and ski from the start gate to the valley." />
+  <link rel="icon" href="data:," />
+  <title>Slopes</title>
+  <link rel="stylesheet" href="/src/style/boot.css" />
+  <style>
+    #boot { background-image: url(data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAAAwBQCdASokABQAPyWKvVguKSYjpWmZwCSJQBcGteo/YY5a2nh6h5vfv0T9r4Y39Za4AAD9CaxxwXlxzlftIV49Ek6Io5j8dbGN/9ajFwWL4EkK+de9EL8KBT+chJzh6P/wJIhlviXHxS+y+aP2d50q/maTEXhT0uy6rcOXFBdeh1pqG0SGe2eW5PzVOtWRcXWY4CensGRduWnjFPL/6jlkdSUI216+xIoxryYj/fAnl2O6g+obP9YMaNDMoN+z8a+y+zzs5qHWL840A+KAAA==); }
+    @media (max-aspect-ratio: 1/1) {
+      #boot { background-image: url(data:image/webp;base64,UklGRrABAABXRUJQVlA4IKQBAACwCQCdASokAEAAPyF+sVGtKKSirVzNsaAkCWQAzNbzNd80+OxQlARtqwCEiUam3mhmEjmTtA65G8hoBBe9PJ5x2dM+Ml8pGqjve8lab8tr6XBWcmoOAAD+5TOvN/yOwhuyx/rjc3XhyEZ/KypDYrRzpAn0hdKP4UBDpqEEzir5TeZTbdzoDtXPrVWYj1lWkDe1DV6Cf2Jkn5mE8p3khylmXYK/5lIrzk4ckI75gNzrHs+SKn8r+meLrqvCDlqZtfdRO52BMp/QBqwv8hMTOhSqBrFt7Ho3pJcC+5fskmvXdzpuQNqXsZSNdzly3i2bJwsxalG6YXs4fTdn0h/KxzoQ1K3wugcObhORU1LQUCrvEMiCvLrzuTJ7wl4afdVZiDfCRBB4+VCiGAo4gJW7C+Y8t2J8WFjdrSIOK6lAt/WBg/nSZ60+WgApPGnSTZv8aY7F5P9x4gRc4kyj3Hu0E3l1X7FK43aA7xMT8AzAH1b+mvHxx2lw/aC+Ie9RbeUrJLYbjeDjuHzMwKIwakKzei7w4akHCLb4BIZFDtvXVAZVRHAAAAA=); }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <div id="boot">
+    <picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset="./src/title/boot-tall.webp" />
+      <img src="./src/title/boot-wide.webp" fetchpriority="high" alt="" />
+    </picture>
+    <div class="boot-card">
+      <img src="./src/title/wordmark.webp" width="896" height="256" alt="Slopes" />
+      <div class="boot-load" role="status">
+        <div class="boot-label">Loading <span>SLOPES</span></div>
+        <div class="boot-track" aria-hidden="true"><i></i></div>
+      </div>
+      <noscript>Enable JavaScript to ski.</noscript>
+    </div>
+  </div>
+  <script type="module">
+    import { showProgress, bootFailed } from './src/boot.ts'
+    showProgress()
+    import('./src/main.ts').catch(bootFailed)
+  </script>
+</body>
+</html>
